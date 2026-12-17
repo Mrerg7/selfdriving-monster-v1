@@ -31,8 +31,8 @@ const websiteSchema = {
   potentialAction: {
     '@type': 'SearchAction',
     target: `${SITE.url}?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
+    'query-input': 'required name=search_term_string'
+  }
 };
 
 const webPageSchema = {
@@ -44,15 +44,15 @@ const webPageSchema = {
   isPartOf: { '@id': websiteId },
   primaryImageOfPage: {
     '@type': 'ImageObject',
-    url: HERO_IMAGE,
+    url: HERO_IMAGE
   },
   dateModified: SITE.dateModified,
   inLanguage: 'en-US',
   about: [
     { '@type': 'Thing', name: 'Tesla Full Self-Driving' },
     { '@type': 'Thing', name: 'Cybercab' },
-    { '@type': 'Thing', name: 'Autonomous vehicles' },
-  ],
+    { '@type': 'Thing', name: 'Autonomous vehicles' }
+  ]
 };
 
 const faqSchema = {
@@ -63,9 +63,9 @@ const faqSchema = {
     name: entry.data.question,
     acceptedAnswer: {
       '@type': 'Answer',
-      text: entry.body?.trim() ?? '',
-    },
-  })),
+      text: entry.body?.trim() ?? ''
+    }
+  }))
 };
 
 const organizationSchema = {
@@ -80,31 +80,23 @@ const organizationSchema = {
   image: OG_IMAGE,
   logo: {
     '@type': 'ImageObject',
-    url: FAVICON_IMAGE,
+    url: FAVICON_IMAGE
   },
   contactPoint: {
     '@type': 'ContactPoint',
     email: SITE.acquisitionEmail,
     contactType: 'sales',
-    availableLanguage: 'English',
-  },
+    availableLanguage: 'English'
+  }
 };
 
 const domainOfferSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Product',
+  "@type": "Thing",
   name: 'selfdriving.monster domain',
   description:
     'Premium category-defining domain for Tesla autonomy, robotaxi media, and self-driving brands. Available for acquisition.',
-  url: `${SITE.url}domain/`,
-  brand: { '@type': 'Brand', name: SITE.name },
-  offers: {
-    '@type': 'Offer',
-    url: `${SITE.url}domain/`,
-    availability: 'https://schema.org/InStock',
-    priceCurrency: 'USD',
-    seller: { '@id': orgId },
-  },
+  url: `${SITE.url}domain/`
 };
 ---
 
